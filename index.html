@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Save Mart — Fresh Groceries & More | Islamabad</title>
+  <meta name="description" content="Save Mart Islamabad — Taza sabzi, har roz, ghar tak. Fresh groceries and quality products delivered to your door. Open 7am–10pm daily.">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== CSS VARIABLES — Edit brand colors here ===== */
+    :root {
+      --primary: #1a7a3a;
+      --primary-dark: #145f2d;
+      --primary-light: #e8f5ec;
+      --secondary: #ffffff;
+      --text: #1a1a1a;
+      --text-muted: #5a5a5a;
+      --border: #e0e0e0;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --header-height: 72px;
+      --transition: 0.25s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: #fafafa;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ===== STICKY HEADER ===== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: var(--secondary);
+      box-shadow: var(--shadow);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .logo-group img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary-light);
+    }
+
+    .logo-group h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .logo-group span {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: block;
+      font-weight: 400;
+    }
+
+    /* Navigation */
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-desktop a {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-desktop a:hover,
+    .nav-desktop a.active {
+      color: var(--primary);
+    }
+
+    .nav-desktop a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width var(--transition);
+    }
+
+    .nav-desktop a:hover::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Mobile menu toggle */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      color: var(--primary);
+    }
+
+    .menu-toggle svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* Mobile nav */
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      background: var(--secondary);
+      box-shadow: var(--shadow);
+      padding: 1rem 1.25rem 1.5rem;
+      flex-direction: column;
+      gap: 0.25rem;
+      z-index: 999;
+      transform: translateY(-110%);
+      opacity: 0;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .nav-mobile.open {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .nav-mobile a {
+      padding: 0.75rem 0;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .nav-mobile a:hover {
+      color: var(--primary);
+    }
+
+    /* Floating cart button in header */
+    .cart-btn {
+      position: relative;
+      background: var(--primary);
+      color: var(--secondary);
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition), transform var(--transition);
+      flex-shrink: 0;
+    }
+
+    .cart-btn:hover {
+      background: var(--primary-dark);
+      transform: scale(1.05);
+    }
+
+    .cart-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #e53935;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .cart-count.hidden {
+      display: none;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      margin-top: var(--header-height);
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--secondary);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(26, 122, 58, 0.88) 0%, rgba(20, 95, 45, 0.75) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 3rem 1.5rem;
+      max-width: 720px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .hero-content h2 {
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-content p {
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      opacity: 0.95;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.875rem 2rem;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--primary);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--secondary);
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: white;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1da851;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* ===== SECTION COMMON STYLES ===== */
+    section {
+      padding: 4.5rem 1.25rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ===== PRODUCTS SECTION ===== */
+    #products {
+      background: var(--secondary);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: #fafafa;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-image {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      background: var(--primary-light);
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+
+    .product-stock {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: var(--primary);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 50px;
+    }
+
+    .product-body {
+      padding: 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-body h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .product-body .desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      flex: 1;
+    }
+
+    .product-price {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .product-price span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .qty-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      background: var(--primary-light);
+      border: none;
+      width: 36px;
+      height: 36px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .qty-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .qty-value {
+      width: 40px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .add-cart-btn {
+      width: 100%;
+      padding: 0.7rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .add-cart-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* ===== SHOPPING CART PANEL (slide-in) ===== */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1100;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition), visibility var(--transition);
+    }
+
+    .cart-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      background: var(--secondary);
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.35s ease;
+      box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .cart-panel.open {
+      transform: translateX(0);
+    }
+
+    .cart-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-panel-header h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.35rem;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+
+    .close-btn:hover {
+      color: var(--text);
+    }
+
+    .close-btn svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 1.5rem;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+    }
+
+    .cart-empty svg {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1rem;
+      opacity: 0.35;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 0.875rem;
+      padding: 0.875rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item img {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-info h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .cart-item-info .item-price {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .cart-item-actions .qty-controls {
+      scale: 0.9;
+      transform-origin: left;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #e53935;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 500;
+      margin-left: auto;
+    }
+
+    .remove-btn:hover {
+      text-decoration: underline;
+    }
+
+    .cart-footer {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid var(--border);
+      background: #fafafa;
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .cart-total-row span:first-child {
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .cart-total-row .total-amount {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* ===== ORDER FORM SECTION ===== */
+    #order {
+      background: var(--primary-light);
+    }
+
+    .order-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .order-summary-box {
+      background: var(--secondary);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: calc(var(--header-height) + 1.5rem);
+    }
+
+    .order-summary-box h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-items {
+      max-height: 240px;
+      overflow-y: auto;
+      margin-bottom: 1rem;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      padding: 0.4rem 0;
+      color: var(--text-muted);
+    }
+
+    .summary-item strong {
+      color: var(--text);
+    }
+
+    .summary-empty {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding-top: 0.75rem;
+      border-top: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .order-form-box {
+      background: var(--secondary);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group label .required {
+      color: #e53935;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      background: #fafafa;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 122, 58, 0.15);
+      background: white;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .form-error {
+      color: #e53935;
+      font-size: 0.8rem;
+      margin-top: 0.25rem;
+      display: none;
+    }
+
+    .form-group.invalid .form-error {
+      display: block;
+    }
+
+    .form-group.invalid input,
+    .form-group.invalid textarea {
+      border-color: #e53935;
+    }
+
+    /* Thank you message */
+    .thank-you {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--secondary);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .thank-you.show {
+      display: block;
+    }
+
+    .thank-you-icon {
+      width: 72px;
+      height: 72px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+      color: var(--primary);
+    }
+
+    .thank-you h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .thank-you p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-loading {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .form-loading.show {
+      display: flex;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    #about {
+      background: var(--secondary);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .about-cards {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .about-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: var(--primary-light);
+      border-radius: var(--radius);
+    }
+
+    .about-card-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      color: white;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .about-card-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .about-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .about-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--primary-dark);
+      color: rgba(255, 255, 255, 0.9);
+      padding: 3rem 1.25rem 1.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-col h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: white;
+    }
+
+    .footer-col p,
+    .footer-col a {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.8);
+      transition: color var(--transition);
+    }
+
+    .footer-col a:hover {
+      color: white;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-contact-item svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      opacity: 0.8;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--primary-dark);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      z-index: 2000;
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      box-shadow: var(--shadow-lg);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .about-grid,
+      .order-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .order-summary-box {
+        position: static;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-desktop {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-mobile {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 440px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      section {
+        padding: 3.5rem 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo-group h1 {
+        font-size: 1.05rem;
+      }
+
+      .logo-group img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== STICKY HEADER — Logo, business name, navigation, cart button ===== -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="#home" class="logo-group">
+        <!-- EDIT: Replace logo URL below -->
+        <img src="https://i.ibb.co/cKH9Xzry/Screenshot-2026-05-09-105202.jpg" alt="Save Mart Logo" onerror="this.src='https://placehold.co/96x96/1a7a3a/ffffff?text=SM'">
+        <div>
+          <!-- EDIT: Business name -->
+          <h1>Save Mart</h1>
+          <span>Islamabad</span>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <!-- EDIT: Navigation links -->
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="openCartBtn" aria-label="Open shopping cart">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="cart-count hidden" id="cartCount">0</span>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile navigation menu -->
+  <nav class="nav-mobile" id="navMobile" aria-label="Mobile navigation">
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+
+  <!-- ===== HERO SECTION — Banner, tagline, Shop Now button ===== -->
+  <section class="hero" id="home">
+    <!-- EDIT: Replace hero/banner image URL below -->
+    <div class="hero-bg" style="background-image: url('https://i.ibb.co/v6D6wvbv/ninthgrid-Rrap82i-N3-HM-unsplash.jpg');"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-badge">Vegetable &amp; Grocery Store</span>
+      <!-- EDIT: Business name and tagline -->
+      <h2>Save Mart</h2>
+      <p>Taza sabzi, har roz, ghar tak</p>
+      <a href="#products" class="btn btn-primary">Shop Now</a>
+    </div>
+  </section>
+
+
+  <!-- ===== PRODUCTS SECTION — Product cards with quantity selector and Add to Cart ===== -->
+  <section id="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Our Products</span>
+        <h2>Shop Fresh &amp; Quality</h2>
+        <p>Browse our selection and add items to your cart. Fast delivery across Islamabad.</p>
+      </div>
+
+      <!-- EDIT: Add or remove product cards below. Each product needs: id, name, description, price, stock/unit, image -->
+      <div class="products-grid" id="productsGrid">
+
+        <article class="product-card" data-id="1">
+          <div class="product-image">
+            <img src="https://i.ibb.co/NgwdHmm6/c-d-x-PDX-a-82obo-unsplash.jpg" alt="Head Phone" onerror="this.src='https://placehold.co/400x300/e8f5ec/1a7a3a?text=Product'">
+            <span class="product-stock">100 in stock</span>
+          </div>
+          <div class="product-body">
+            <h3>Head Phone</h3>
+            <p class="desc">Premium quality headphones with clear sound and comfortable fit for everyday use.</p>
+            <div class="product-price">Rs. 1,500</div>
+            <div class="qty-row">
+              <span class="qty-label">Qty:</span>
+              <div class="qty-controls">
+                <button class="qty-btn qty-minus" aria-label="Decrease quantity">−</button>
+                <span class="qty-value">1</span>
+                <button class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <button class="add-cart-btn">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-id="2">
+          <div class="product-image">
+            <img src="https://i.ibb.co/0pqJk6rd/ryan-waring-164-6w-VEHf-I-unsplash.jpg" alt="Shoes" onerror="this.src='https://placehold.co/400x300/e8f5ec/1a7a3a?text=Product'">
+            <span class="product-stock">15 in stock</span>
+          </div>
+          <div class="product-body">
+            <h3>Shoes</h3>
+            <p class="desc">Stylish and durable footwear designed for comfort and long-lasting wear.</p>
+            <div class="product-price">Rs. 3,000</div>
+            <div class="qty-row">
+              <span class="qty-label">Qty:</span>
+              <div class="qty-controls">
+                <button class="qty-btn qty-minus" aria-label="Decrease quantity">−</button>
+                <span class="qty-value">1</span>
+                <button class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <button class="add-cart-btn">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-id="3">
+          <div class="product-image">
+            <img src="https://i.ibb.co/vGmTsf1/daniel-korpai-hb-TKIbu-Mm-BI-unsplash.jpg" alt="Watch" onerror="this.src='https://placehold.co/400x300/e8f5ec/1a7a3a?text=Product'">
+            <span class="product-stock">25 in stock</span>
+          </div>
+          <div class="product-body">
+            <h3>Watch</h3>
+            <p class="desc">Elegant wristwatch with a sleek design — perfect for daily wear and special occasions.</p>
+            <div class="product-price">Rs. 2,000</div>
+            <div class="qty-row">
+              <span class="qty-label">Qty:</span>
+              <div class="qty-controls">
+                <button class="qty-btn qty-minus" aria-label="Decrease quantity">−</button>
+                <span class="qty-value">1</span>
+                <button class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <button class="add-cart-btn">Add to Cart</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== SHOPPING CART — Slide-in panel showing cart items and total ===== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart">
+    <div class="cart-panel-header">
+      <h3>Your Cart</h3>
+      <button class="close-btn" id="closeCartBtn" aria-label="Close cart">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Cart items rendered by JavaScript -->
+      <div class="cart-empty" id="cartEmpty">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+        <p>Your cart is empty.<br>Add some products to get started!</p>
+      </div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span class="total-amount" id="cartTotal">Rs. 0</span>
+      </div>
+      <button class="btn btn-primary btn-full" id="proceedOrderBtn" disabled>Proceed to Order</button>
+    </div>
+  </aside>
+
+
+  <!-- ===== ORDER FORM — Customer details + cart summary, submits to Formspree ===== -->
+  <section id="order">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Place Order</span>
+        <h2>Complete Your Order</h2>
+        <p>Fill in your details and we'll deliver straight to your door.</p>
+      </div>
+
+      <div class="order-layout" id="orderLayout">
+        <!-- Live order summary (auto-updated from cart) -->
+        <div class="order-summary-box">
+          <h3>Order Summary</h3>
+          <div class="summary-items" id="summaryItems">
+            <p class="summary-empty">No items in cart yet.</p>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="summaryTotal">Rs. 0</span>
+          </div>
+        </div>
+
+        <!-- Customer order form -->
+        <div class="order-form-box" id="orderFormBox">
+          <form id="orderForm" novalidate>
+            <!-- Hidden fields for cart data sent to Formspree -->
+            <input type="hidden" name="_subject" value="New Order — Save Mart">
+            <input type="hidden" name="cart_summary" id="hiddenCartSummary" value="">
+            <input type="hidden" name="order_total" id="hiddenOrderTotal" value="Rs. 0">
+
+            <div class="form-group">
+              <label for="fullName">Full Name <span class="required">*</span></label>
+              <input type="text" id="fullName" name="full_name" placeholder="Enter your full name" required>
+              <span class="form-error">Please enter your full name.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="e.g. 0390 4934231" required>
+              <span class="form-error">Please enter a valid phone number.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="address">Delivery Address <span class="required">*</span></label>
+              <textarea id="address" name="delivery_address" placeholder="House no., street, sector, Islamabad" required></textarea>
+              <span class="form-error">Please enter your delivery address.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="deliveryTime">Preferred Delivery Time</label>
+              <select id="deliveryTime" name="preferred_delivery_time">
+                <option value="As soon as possible">As soon as possible</option>
+                <option value="Morning (7am – 12pm)">Morning (7am – 12pm)</option>
+                <option value="Afternoon (12pm – 5pm)">Afternoon (12pm – 5pm)</option>
+                <option value="Evening (5pm – 10pm)">Evening (5pm – 10pm)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Additional Notes</label>
+              <textarea id="notes" name="additional_notes" placeholder="Any special instructions for delivery..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="placeOrderBtn" disabled>Place Order</button>
+            <div class="form-loading" id="formLoading">
+              <div class="spinner"></div>
+              <span>Submitting your order...</span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Thank you message shown after successful submission -->
+      <div class="thank-you" id="thankYou">
+        <div class="thank-you-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <h3>Thank You for Your Order!</h3>
+        <p>We've received your order and will contact you shortly to confirm delivery. For urgent queries, message us on WhatsApp.</p>
+        <a href="https://wa.me/923904934231" class="btn btn-whatsapp" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== ABOUT SECTION — Business description, hours, delivery area ===== -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">About Us</span>
+        <h2>Why Choose Save Mart?</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <!-- EDIT: About description -->
+          <p>Save Mart is your trusted neighborhood grocery store in Islamabad, bringing fresh vegetables, daily essentials, and quality products right to your doorstep. We source the finest produce and stock a wide range of items so you never have to compromise on quality or convenience.</p>
+          <p>Whether you need taza sabzi for tonight's dinner or everyday household items, Save Mart delivers fast, fresh, and at fair prices — because your family deserves the best.</p>
+          <a href="#products" class="btn btn-outline" style="margin-top: 0.5rem;">Browse Products</a>
+        </div>
+
+        <div class="about-cards">
+          <div class="about-card">
+            <div class="about-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div>
+              <!-- EDIT: Operating hours -->
+              <h4>Operating Hours</h4>
+              <p>Open daily from 7:00 AM to 10:00 PM — seven days a week.</p>
+            </div>
+          </div>
+
+          <div class="about-card">
+            <div class="about-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <div>
+              <!-- EDIT: Delivery area -->
+              <h4>Delivery Area</h4>
+              <p>Save Mart Islamabad — home delivery available across Islamabad and surrounding sectors.</p>
+            </div>
+          </div>
+
+          <div class="about-card">
+            <div class="about-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+            </div>
+            <div>
+              <!-- EDIT: Phone number -->
+              <h4>Call or WhatsApp</h4>
+              <p>Reach us anytime at 0390 4934231 for orders and inquiries.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== FOOTER — Contact details, hours, copyright ===== -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Save Mart</h4>
+          <p>Taza sabzi, har roz, ghar tak. Your trusted grocery partner in Islamabad.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            <!-- EDIT: Phone -->
+            <a href="tel:03904934231">0390 4934231</a>
+          </div>
+          <div class="footer-contact-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <!-- EDIT: WhatsApp link (wa.me format) -->
+            <a href="https://wa.me/923904934231" target="_blank" rel="noopener">WhatsApp Us</a>
+          </div>
+          <div class="footer-contact-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <!-- EDIT: Address -->
+            <span>Save Mart, Islamabad</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <!-- EDIT: Operating hours -->
+          <p>Monday – Sunday<br>7:00 AM – 10:00 PM</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <!-- EDIT: Copyright — year updates automatically -->
+        <p>&copy; <span id="currentYear"></span> Save Mart. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Toast notification for cart actions -->
+  <div class="toast" id="toast"></div>
+
+
+  <!-- ===== JAVASCRIPT — Cart logic, form submission, UI interactions ===== -->
+  <script>
+    /* ============================================================
+       PRODUCT DATA — Edit names, prices, and stock here.
+       Must match the product cards in the HTML above.
+       ============================================================ */
+    const PRODUCTS = {
+      1: { id: 1, name: 'Head Phone', price: 1500, stock: 100, image: 'https://i.ibb.co/NgwdHmm6/c-d-x-PDX-a-82obo-unsplash.jpg' },
+      2: { id: 2, name: 'Shoes', price: 3000, stock: 15, image: 'https://i.ibb.co/0pqJk6rd/ryan-waring-164-6w-VEHf-I-unsplash.jpg' },
+      3: { id: 3, name: 'Watch', price: 2000, stock: 25, image: 'https://i.ibb.co/vGmTsf1/daniel-korpai-hb-TKIbu-Mm-BI-unsplash.jpg' }
+    };
+
+    /* Formspree endpoint — EDIT if you get a new form URL */
+    const FORMSPREE_URL = 'https://formspree.io/f/xkoapvwq';
+
+    /* Shopping cart state */
+    let cart = {};
+
+    /* DOM references */
+    const cartCountEl = document.getElementById('cartCount');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartEmptyEl = document.getElementById('cartEmpty');
+    const cartPanel = document.getElementById('cartPanel');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const summaryItemsEl = document.getElementById('summaryItems');
+    const summaryTotalEl = document.getElementById('summaryTotal');
+    const hiddenCartSummary = document.getElementById('hiddenCartSummary');
+    const hiddenOrderTotal = document.getElementById('hiddenOrderTotal');
+    const proceedOrderBtn = document.getElementById('proceedOrderBtn');
+    const placeOrderBtn = document.getElementById('placeOrderBtn');
+    const orderForm = document.getElementById('orderForm');
+    const toast = document.getElementById('toast');
+
+    /* ===== UTILITY FUNCTIONS ===== */
+    function formatPrice(amount) {
+      return 'Rs. ' + amount.toLocaleString('en-PK');
+    }
+
+    function getCartCount() {
+      return Object.values(cart).reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function getCartTotal() {
+      return Object.values(cart).reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function getCartSummaryText() {
+      if (Object.keys(cart).length === 0) return 'No items';
+      return Object.values(cart).map(item =>
+        `${item.name} x${item.qty} — ${formatPrice(item.price * item.qty)}`
+      ).join('\n');
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    /* ===== CART FUNCTIONS ===== */
+    function addToCart(productId, qty) {
+      const product = PRODUCTS[productId];
+      if (!product) return;
+
+      const maxQty = product.stock;
+      if (cart[productId]) {
+        cart[productId].qty = Math.min(cart[productId].qty + qty, maxQty);
+      } else {
+        cart[productId] = {
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          qty: Math.min(qty, maxQty)
+        };
+      }
+
+      if (cart[productId].qty >= maxQty) {
+        showToast(`Maximum stock (${maxQty}) reached for ${product.name}`);
+      } else {
+        showToast(`${product.name} added to cart!`);
+      }
+
+      updateCartUI();
+    }
+
+    function updateCartQty(productId, delta) {
+      if (!cart[productId]) return;
+      const maxQty = PRODUCTS[productId].stock;
+      cart[productId].qty = Math.max(1, Math.min(cart[productId].qty + delta, maxQty));
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      delete cart[productId];
+      updateCartUI();
+      showToast('Item removed from cart');
+    }
+
+    function updateCartUI() {
+      const count = getCartCount();
+      const total = getCartTotal();
+      const hasItems = count > 0;
+
+      /* Update cart badge */
+      cartCountEl.textContent = count;
+      cartCountEl.classList.toggle('hidden', !hasItems);
+
+      /* Update totals */
+      cartTotalEl.textContent = formatPrice(total);
+      summaryTotalEl.textContent = formatPrice(total);
+      hiddenOrderTotal.value = formatPrice(total);
+      hiddenCartSummary.value = getCartSummaryText();
+
+      /* Enable/disable buttons */
+      proceedOrderBtn.disabled = !hasItems;
+      placeOrderBtn.disabled = !hasItems;
+
+      /* Render cart panel items */
+      cartEmptyEl.style.display = hasItems ? 'none' : 'block';
+
+      /* Remove old cart item elements (keep empty state) */
+      cartItemsEl.querySelectorAll('.cart-item').forEach(el => el.remove());
+
+      if (hasItems) {
+        Object.values(cart).forEach(item => {
+          const el = document.createElement('div');
+          el.className = 'cart-item';
+          el.innerHTML = `
+            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/64x64/e8f5ec/1a7a3a?text=?'">
+            <div class="cart-item-info">
+              <h4>${item.name}</h4>
+              <div class="item-price">${formatPrice(item.price)} each</div>
+              <div class="cart-item-actions">
+                <div class="qty-controls">
+                  <button class="qty-btn cart-qty-minus" data-id="${item.id}" aria-label="Decrease">−</button>
+                  <span class="qty-value">${item.qty}</span>
+                  <button class="qty-btn cart-qty-plus" data-id="${item.id}" aria-label="Increase">+</button>
+                </div>
+                <button class="remove-btn" data-id="${item.id}">Remove</button>
+              </div>
+            </div>
+          `;
+          cartItemsEl.appendChild(el);
+        });
+
+        /* Attach cart panel event listeners */
+        cartItemsEl.querySelectorAll('.cart-qty-minus').forEach(btn => {
+          btn.addEventListener('click', () => updateCartQty(Number(btn.dataset.id), -1));
+        });
+        cartItemsEl.querySelectorAll('.cart-qty-plus').forEach(btn => {
+          btn.addEventListener('click', () => updateCartQty(Number(btn.dataset.id), 1));
+        });
+        cartItemsEl.querySelectorAll('.remove-btn').forEach(btn => {
+          btn.addEventListener('click', () => removeFromCart(Number(btn.dataset.id)));
+        });
+      }
+
+      /* Render order summary */
+      if (hasItems) {
+        summaryItemsEl.innerHTML = Object.values(cart).map(item => `
+          <div class="summary-item">
+            <span><strong>${item.name}</strong> × ${item.qty}</span>
+            <span>${formatPrice(item.price * item.qty)}</span>
+          </div>
+        `).join('');
+      } else {
+        summaryItemsEl.innerHTML = '<p class="summary-empty">No items in cart yet.</p>';
+      }
+    }
+
+    /* ===== PRODUCT CARD INTERACTIONS ===== */
+    document.querySelectorAll('.product-card').forEach(card => {
+      const productId = Number(card.dataset.id);
+      const qtyValue = card.querySelector('.qty-value');
+      let qty = 1;
+
+      card.querySelector('.qty-minus').addEventListener('click', () => {
+        qty = Math.max(1, qty - 1);
+        qtyValue.textContent = qty;
+      });
+
+      card.querySelector('.qty-plus').addEventListener('click', () => {
+        const maxQty = PRODUCTS[productId].stock;
+        qty = Math.min(maxQty, qty + 1);
+        qtyValue.textContent = qty;
+      });
+
+      card.querySelector('.add-cart-btn').addEventListener('click', () => {
+        addToCart(productId, qty);
+        qty = 1;
+        qtyValue.textContent = qty;
+      });
+    });
+
+    /* ===== CART PANEL OPEN/CLOSE ===== */
+    function openCart() {
+      cartPanel.classList.add('open');
+      cartOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      cartPanel.classList.remove('open');
+      cartOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    document.getElementById('proceedOrderBtn').addEventListener('click', () => {
+      closeCart();
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* ===== MOBILE MENU ===== */
+    const menuToggle = document.getElementById('menuToggle');
+    const navMobile = document.getElementById('navMobile');
+
+    menuToggle.addEventListener('click', () => {
+      navMobile.classList.toggle('open');
+    });
+
+    navMobile.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navMobile.classList.remove('open'));
+    });
+
+    /* ===== FORM VALIDATION & SUBMISSION (Formspree) ===== */
+    function validateForm() {
+      let valid = true;
+      const fields = [
+        { id: 'fullName', check: v => v.trim().length >= 2 },
+        { id: 'phone', check: v => /^[\d\s+\-()]{7,15}$/.test(v.trim()) },
+        { id: 'address', check: v => v.trim().length >= 5 }
+      ];
+
+      fields.forEach(({ id, check }) => {
+        const group = document.getElementById(id).closest('.form-group');
+        const value = document.getElementById(id).value;
+        const isValid = check(value);
+        group.classList.toggle('invalid', !isValid);
+        if (!isValid) valid = false;
+      });
+
+      return valid;
+    }
+
+    orderForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (getCartCount() === 0) {
+        showToast('Please add items to your cart first');
+        return;
+      }
+
+      if (!validateForm()) return;
+
+      const formLoading = document.getElementById('formLoading');
+      placeOrderBtn.disabled = true;
+      formLoading.classList.add('show');
+
+      /* Update hidden fields before submit */
+      hiddenCartSummary.value = getCartSummaryText();
+      hiddenOrderTotal.value = formatPrice(getCartTotal());
+
+      const formData = new FormData(orderForm);
+
+      try {
+        const response = await fetch(FORMSPREE_URL, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          /* Show thank you, hide form */
+          document.getElementById('orderLayout').style.display = 'none';
+          document.getElementById('thankYou').classList.add('show');
+
+          /* Reset cart and form */
+          cart = {};
+          updateCartUI();
+          orderForm.reset();
+        } else {
+          const data = await response.json();
+          showToast(data.error || 'Something went wrong. Please try again.');
+          placeOrderBtn.disabled = getCartCount() === 0;
+        }
+      } catch (err) {
+        showToast('Network error. Please check your connection and try again.');
+        placeOrderBtn.disabled = getCartCount() === 0;
+      } finally {
+        formLoading.classList.remove('show');
+      }
+    });
+
+    /* Clear validation errors on input */
+    orderForm.querySelectorAll('input, textarea').forEach(field => {
+      field.addEventListener('input', () => {
+        field.closest('.form-group').classList.remove('invalid');
+      });
+    });
+
+    /* ===== FOOTER YEAR ===== */
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    /* ===== ACTIVE NAV HIGHLIGHT ON SCROLL ===== */
+    const sections = document.querySelectorAll('section[id], footer[id]');
+    const navLinks = document.querySelectorAll('.nav-desktop a, .nav-mobile a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 100;
+        if (window.scrollY >= top) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    });
+
+    /* Initialize cart UI */
+    updateCartUI();
+  </script>
+</body>
+</html>
